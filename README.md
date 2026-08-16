@@ -14,7 +14,7 @@ A Status Bar button can be enabled which will show the "R-O" (read-only) status 
 
 ## Extension Settings
 
-This extension contributes the following two settings:
+This extension contributes the following four settings:
 
 * `Read-only > Non-workspace Files: Enable`: disabled by default
 
@@ -32,6 +32,10 @@ File: Toggle Active Editor Read-only in Session
 File: Reset Active Editor Read-only in Session
 ```
 
+* `Read-only > Non-workspace Files: Disable In Non-workspace Window`: disabled by default
+
+When enabled, automatically suppresses the effect of `Enable` (without changing its stored value) whenever no workspace folder is open at all, such as a single file opened on its own or an empty window.  Without this, every open file is treated as "non-workspace" and marked read-only in that situation, since there's no workspace for them to belong to.  This is re-checked live as folders are added to or removed from the window, not just on reload.
+
 * `Read-only > Non-workspace Files: Status Bar Button`: disabled by default
 
 Enable this to show a "button" on the Status Bar that shows an action that can be taken, so a locked/read-only file will show `R-O  $(lock-closed)  Press to UN-LOCK` and a file which is currently writeable will show `R-O  $(lock-open)  Press to LOCK`.  This button can be clicked to toggle the read-only status.  The editor tab will have a lock icon if it is set to read-only and no lock icon if it is writeable.  
@@ -48,7 +52,7 @@ The Status Bar will show the lock or unlock icon only, with no other text.
 
 If you have more than 8 editor groups open - and one of those beyond 8 is the active group - this extension cannot properly refocus the active editor group after setting any non-workspace files to read-only.
 
-This extension will attempt to keep the Status Bar button showing the proper available action fo rthe current file: lock (make it read-only) or unlock (make a read-only file writeable).  There is no vscode extension api to directly do this however.  There are multiple ways to change the read-only status of the current file: (1) trigger one of the read-only session commands from the Command Palette, (2) click the Status Bar button provided by this extension, and (3) click the link in the suggestion text that pops up (to set to writeable) when you try to type in a locked (i.e., set to read-only) file.
+This extension will attempt to keep the Status Bar button showing the proper available action for the current file: lock (make it read-only) or unlock (make a read-only file writeable).  There is no vscode extension api to directly do this however.  There are multiple ways to change the read-only status of the current file: (1) trigger one of the read-only session commands from the Command Palette, (2) click the Status Bar button provided by this extension, and (3) click the link in the suggestion text that pops up (to set to writeable) when you try to type in a locked (i.e., set to read-only) file.
 
 This extension can handle (1) and (2) but there is no way to detect action (3) so the lock/unlock icon and text in the Status Bar button will be incorrect for that one case.  Despite what the button shows the actual read-only status for the current file is changed to writeable when you take action (3).  It will be corrected when you **save** that file.  
 
@@ -110,3 +114,4 @@ or
 * 0.3.3 Fix handling of empty workspaces (possibly multiple editor groups with no tabs open).
 * 0.3.4 Added option to not show text on the Status Bar button (icon only), thanks to [@ssstain](https://github.com/ssstain).
 * 0.3.5 Reduce calls to getSettings() by exporting the `isStatusBarIconOnly` setting.  
+* 0.4.0 Added `Disable In Non-workspace Window` setting to suppress `Enable` when no workspace folder is open.  

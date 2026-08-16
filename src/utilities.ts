@@ -1,6 +1,8 @@
+import * as vscode from 'vscode';
+
 /**
- * 
- * @param {Number} viewColumn 
+ *
+ * @param {Number} viewColumn
  * @returns {string} command to focus viewColumn group
  */
 export async function getfocusGroupCommand(viewColumn: Number): Promise<string> {
@@ -44,7 +46,17 @@ export async function getfocusGroupCommand(viewColumn: Number): Promise<string> 
  * @returns {boolean}
  */
 export function schemeToIgnore(scheme: string): boolean {
-	const ignoreList = ['vscode-userdata', 'vscode-settings', 'output', 'git'];	
+	const ignoreList = ['vscode-userdata', 'vscode-settings', 'output', 'git'];
 	return ignoreList.includes(scheme);
+}
+
+/**
+ * True if no workspace folder is open at all (e.g. a single loose file
+ * or an empty window), as opposed to a file simply being outside the
+ * folders of an otherwise-open workspace.
+ * @returns {boolean}
+ */
+export function isNonWorkspaceWindow(): boolean {
+	return !vscode.workspace.workspaceFolders || vscode.workspace.workspaceFolders.length === 0;
 }
 

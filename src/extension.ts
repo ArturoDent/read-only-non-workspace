@@ -17,6 +17,8 @@ export async function activate(context: vscode.ExtensionContext) {
 	
 	let settingsObject: ExtensionSettings = await getSettings();
 	
+	// if (settingsObject.enableReadonly) vscode.commands.executeCommand('setContext', 'read-only.non-workspaceFiles.statusBarButtonIsEnabled', true);
+	
 	const tabGroups: vscode.TabGroups = vscode.window.tabGroups;
 	const isAtLeastOneTab: boolean = tabGroups.all.some(group => group.tabs.some(tab => tab));
 	
@@ -88,14 +90,31 @@ export async function activate(context: vscode.ExtensionContext) {
 		}		
 	});
 	
-  context.subscriptions.push(onSave);	
-	
+  context.subscriptions.push(onSave);
+
+	// --------------------------------------------------------------------------------------------
+
+	// re-check settings when folders are added/removed, since disableInNonWorkspaceWindow's
+	// effect depends on whether any workspace folder is open
+	const onWorkspaceFoldersChange = vscode.workspace.onDidChangeWorkspaceFolders(async () => {
+
+		settingsObject = await getSettings();
+
+		const isAtLeastOneTab: boolean = tabGroups.all.some(group => group.tabs.some(tab => tab));
+
+		if (settingsObject.enableReadonly && isAtLeastOneTab) {
+			await setTabsToReadOnly(tabGroups, statusBarItem);
+		}
+	});
+
+  context.subscriptions.push(onWorkspaceFoldersChange);
+
 	// --------------------------------------------------------------------------------------------
 
   const configChange = vscode.workspace.onDidChangeConfiguration(async (event) => {
     
 		// EXTENSION_NAME = "read-only.non-workspaceFiles"
-		if (event.affectsConfiguration(`${EXTENSION_NAME}.enable`)) {
+		if (event.affectsConfiguration(`${EXTENSION_NAME}.enable`) || event.affectsConfiguration(`${EXTENSION_NAME}.disableInNonWorkspaceWindow`)) {
 			
 			const isAtLeastOneTab: boolean = tabGroups.all.some(group => group.tabs.some(tab => tab));
 

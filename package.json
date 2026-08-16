@@ -2,7 +2,7 @@
 	"name": "read-only-non-workspace",
 	"displayName": "Read-only: Non-workspace files",
 	"description": "Set all non-workspace files to read-only",
-	"version": "0.3.5",
+	"version": "0.4.0",
 	"preview": true,
 	"publisher": "ArturoDent",
 	"license": "MIT",
@@ -68,14 +68,21 @@
 						"default": false,
 						"markdownDescription": "Set non-workspace files to **read-only**."
 					},
-					"read-only.non-workspaceFiles.statusBarButton": {
+					"read-only.non-workspaceFiles.disableInNonWorkspaceWindow": {
 						"order": 1,
 						"type": "boolean",
 						"default": false,
+						"markdownDescription": "When enabled, automatically suppress `#read-only.non-workspaceFiles.enable#` (without changing its stored value) whenever no workspace folder is open, since every open file would otherwise be treated as non-workspace and marked read-only."
+					},
+					"read-only.non-workspaceFiles.statusBarButton": {
+						"order": 2,
+						"type": "boolean",
+						"default": false,
+						"when": "editorHasSelection",
 						"markdownDescription": "Show a \"button\" on the Status Bar to **toggle** the read-only status of the current file."
 					},
 					"read-only.non-workspaceFiles.statusBarIconOnly": {
-						"order": 1,
+						"order": 3,
 						"type": "boolean",
 						"default": false,
 						"markdownDescription": "Display only the padlock icon with no text on the Status Bar to save some space."

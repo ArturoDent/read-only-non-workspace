@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { isNonWorkspaceWindow } from './utilities';
 
 export const EXTENSION_NAME = "read-only.non-workspaceFiles";
 
@@ -23,6 +24,12 @@ export async function getSettings(): Promise<ExtensionSettings> {
   let enableStatusBarButton: boolean = await config.get('statusBarButton') ?? false;
   // let isStatusBarIconOnly: boolean = await config.get('statusBarIconOnly') ?? false;
   isStatusBarIconOnly = await config.get('statusBarIconOnly') ?? false;
+  const disableInNonWorkspaceWindow: boolean = await config.get('disableInNonWorkspaceWindow') ?? false;
+
+  if (disableInNonWorkspaceWindow && isNonWorkspaceWindow()) enableReadonly = false;
+
+  if (enableReadonly) vscode.commands.executeCommand('setContext', 'read-only.non-workspaceFiles.statusBarButtonIsEnabled', true);
+
 
   return {
     enableReadonly,
