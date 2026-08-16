@@ -34,7 +34,7 @@ File: Reset Active Editor Read-only in Session
 
 * `Read-only > Non-workspace Files: Disable In Non-workspace Window`: disabled by default
 
-When enabled, automatically suppresses the effect of `Enable` (without changing its stored value) whenever no workspace folder is open at all, such as a single file opened on its own or an empty window.  Without this, every open file is treated as "non-workspace" and marked read-only in that situation, since there's no workspace for them to belong to.  This is re-checked live as folders are added to or removed from the window, not just on reload.
+When enabled, automatically suppresses the effect of the above setting (`Non-workspace Files: Enable`) (without changing its stored value) whenever no workspace folder is open at all, such as a single file opened on its own or an empty window.  Without this, every open file is treated as "non-workspace" and marked read-only in that situation, since there's no workspace for them to belong to.  This is re-checked live as folders are added to or removed from the window, not just on reload.
 
 * `Read-only > Non-workspace Files: Status Bar Button`: disabled by default
 
@@ -114,4 +114,5 @@ or
 * 0.3.3 Fix handling of empty workspaces (possibly multiple editor groups with no tabs open).
 * 0.3.4 Added option to not show text on the Status Bar button (icon only), thanks to [@ssstain](https://github.com/ssstain).
 * 0.3.5 Reduce calls to getSettings() by exporting the `isStatusBarIconOnly` setting.  
-* 0.4.0 Added `Disable In Non-workspace Window` setting to suppress `Enable` when no workspace folder is open.  
+
+* 0.4.0 Added `Disable In Non-workspace Window` setting to suppress global `Enable` setting when no workspace folder is open.  
